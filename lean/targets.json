@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-111414-A6F3-HigherDimensionalCombinatorialSphereUnrecognizability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8",
+      "source": {
+        "revision": "3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+        "path": "README.md",
+        "sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
+        "authors": [
+          "Novikov",
+          "Stefan Friedl",
+          "Tobias Hirsch",
+          "Marc Kegel"
+        ],
+        "locator": "Open Problem Garden, node 37161, Discussion, spheres in dimensions at least five",
+        "prior_credit": "The Garden attributes the result to Novikov. Friedl, Hirsch and Kegel prove a stronger statement in Theorem 1.6."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed $n\\ge 5$, there is no algorithm deciding whether a triangulated closed combinatorial $n$-manifold is PL homeomorphic to $S^n$.",
+          "title": "Undecidability of combinatorial sphere recognition from dimension five",
+          "value": "Undecidability holds separately in each dimension at least five."
+        },
+        "zh": {
+          "statement": "对每个固定的 $n\\ge 5$，均不存在算法判定给定的闭组合 $n$ 维流形是否与 $S^n$ 分片线性同胚。",
+          "title": "五维及以上组合球面识别的不可判定性",
+          "value": "每个至少为五的维数都分别有不可判定性。"
+        }
+      }
+    }
+  }
 }
