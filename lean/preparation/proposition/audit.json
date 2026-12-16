@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "四维不在量词范围，不影响主问题",
+      "clause": "dimension",
+      "conclusion": "给出每个高维各自的不可判定性",
+      "definitions": "自然数下界明确包含第五维",
+      "dependencies": "高维不可识别定理适用下限为五",
+      "hypotheses": "固定维数后允许算法依赖该维数",
+      "nonvacuity": "维数五在标准六维单形边界上有实例",
+      "quantifiers": "全称维数在算法不存在的否定号之外",
+      "scope_and_credit": "采用讨论中的逐维诺维科夫结论",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对非流形的错误答案不参与反证",
+      "clause": "negative",
+      "conclusion": "否定判定器仍容许半判定正例",
+      "definitions": "否定全可计算且在承诺域双向正确的存在性",
+      "dependencies": "若存在全判据则可用于文献的困难子族",
+      "hypotheses": "要求在合法流形上给出确定是否答案",
+      "nonvacuity": "文献归约限制在闭连通输入已足够",
+      "quantifiers": "不存在同一维内覆盖所有承诺输入的判据",
+      "scope_and_credit": "保留每一固定球面的不可识别结论",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零步路径包含标准边界本身",
+      "clause": "sphere",
+      "conclusion": "可达等价于同标准球面分片线性同胚",
+      "definitions": "逐个删点得到高一维单形的全部边界面",
+      "dependencies": "双星等价定理对闭组合流形适用",
+      "hypotheses": "非空不交两集的交换保持组合等价",
+      "nonvacuity": "五维时七个六点面给出标准五球面",
+      "quantifiers": "任意终点顶点集的点数为维数加二",
+      "scope_and_credit": "高维定理取标准球面，未混入四维",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不会暗中要求高维流形资格可判定",
+      "clause": "input",
+      "conclusion": "任意有限三角剖分均可有效重标编码",
+      "definitions": "同时检查非空纯性和各顶点球面链接",
+      "dependencies": "重标号和有限集去重均能有效进行",
+      "hypotheses": "正确性仅在输入确为闭流形时要求",
+      "nonvacuity": "单形边界的链接递降为低一维球面",
+      "quantifiers": "每个固定维数允许任意有限二层自然数表",
+      "scope_and_credit": "承诺域与原文给定三角剖分一致",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53da83886699846e0e1531016e4a138e11bfce3a33a5609f1e94dc86dbbf4936",
+  "repository": "lean4human/L4H-20261216-111414-A6F3-HigherDimensionalCombinatorialSphereUnrecognizability",
+  "reviewer_operation": "site-review-2UI0oSFEZup9CSRG3sxTmg0FuMTi_bYS_JPksbGY63U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐维检查诺维科夫结论。任取至少五的固定维数，再否定该维存在一个全可计算的正确判定程序。输入承诺是闭组合流形，标准球面按单形边界的有限双星变换类定义。",
+  "source_digest": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
+  "target_id": "proposition"
+}

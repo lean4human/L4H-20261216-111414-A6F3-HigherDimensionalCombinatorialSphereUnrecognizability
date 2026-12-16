@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "dimensions 5 and higher",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 5 ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no algorithm",
+      "id": "negative",
+      "lean_fragment": "¬ recognize37161 d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-sphere",
+      "id": "sphere",
+      "lean_fragment": "sphere37161 d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "triangulated",
+      "id": "input",
+      "lean_fragment": "read37161 w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+  "reading": {
+    "en": {
+      "contribution": "Undecidability holds separately in each dimension at least five.",
+      "credit": "The Garden attributes the result to Novikov. Friedl, Hirsch and Kegel prove a stronger statement in Theorem 1.6.",
+      "motivation": "This leaves dimension four outside the theorem.",
+      "statement": "For each fixed $n\\ge 5$, there is no algorithm deciding whether a triangulated closed combinatorial $n$-manifold is PL homeomorphic to $S^n$.",
+      "title": "Undecidability of combinatorial sphere recognition from dimension five"
+    },
+    "zh": {
+      "contribution": "每个至少为五的维数都分别有不可判定性。",
+      "credit": "原页将结果归于 Novikov。Friedl、Hirsch 和 Kegel 在定理 1.6 中证明了更强的结论。",
+      "motivation": "该定理留下四维情形。",
+      "statement": "对每个固定的 $n\\ge 5$，均不存在算法判定给定的闭组合 $n$ 维流形是否与 $S^n$ 分片线性同胚。",
+      "title": "五维及以上组合球面识别的不可判定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-111414-A6F3-HigherDimensionalCombinatorialSphereUnrecognizability",
+  "review_scope": {
+    "boundary_cases": "Dimension five is included. No test for recognizing promised inputs in arbitrarily high dimension is assumed.",
+    "correspondence": {
+      "conclusion": "For each such dimension no total computable predicate agrees with the standard sphere test on every promised input.",
+      "correspondence": "Choose PL equivalence and the standard sphere as the fixed comparison manifold in Theorem 1.6. Pachner equivalence detects precisely that comparison on these inputs.",
+      "definitions": "A code is a list of lists of natural numbers naming facets. Order and repetitions disappear on decoding. Each facet has d+1 distinct vertices. For a vertex, remove it from each incident facet to get the link. Closedness requires a nonempty pure complex and sphere links at all vertices. A move exchanges the facets containing A for those containing B. Every other facet contains neither A nor B as a subset, so the link of A is exactly the boundary of B and B is absent. Swapping A and B reverses the move. Each simplicial relabeling extends on its finite support to a permutation of the naturals. Transport all later moves by the inverse permutation to absorb relabelings into the freely labeled endpoint.",
+      "hypotheses": "Input finite facet lists under the closed combinatorial manifold promise, with dimension fixed before the algorithm is considered.",
+      "reviewer": "site-review-2UI0oSFEZup9CSRG3sxTmg0FuMTi_bYS_JPksbGY63U",
+      "scope": "The source sentence has a redundant final verb. Its initial negative clause and the cited theorem agree on undecidability. The reduction already applies to connected orientable closed inputs, so allowing additional inputs preserves the obstruction.",
+      "source_statement": "For each fixed $n\\ge 5$, there is no algorithm deciding whether a triangulated closed combinatorial $n$-manifold is PL homeomorphic to $S^n$."
+    },
+    "dependencies": "Mathlib computable predicates on nested lists, finite sets of facets and reflexive transitive closure.",
+    "domains": "Input finite facet lists under the closed combinatorial manifold promise, with dimension fixed before the algorithm is considered.",
+    "nonvacuity": "In every dimension the boundary of a simplex supplies a promised input.",
+    "preparer": "site-publication-3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+    "reviewer": "site-review-2UI0oSFEZup9CSRG3sxTmg0FuMTi_bYS_JPksbGY63U",
+    "source_sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
+    "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Novikov",
+      "Stefan Friedl",
+      "Tobias Hirsch",
+      "Marc Kegel"
+    ],
+    "locator": "Open Problem Garden, node 37161, Discussion, spheres in dimensions at least five",
+    "path": "README.md",
+    "prior_credit": "The Garden attributes the result to Novikov. Friedl, Hirsch and Kegel prove a stronger statement in Theorem 1.6.",
+    "revision": "3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+    "sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c"
+  },
+  "source_digest": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
+  "sources": {
+    "README.md": {
+      "sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.RE\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Logic.Relation\n\nabbrev Facets37161 := Finset (Finset ℕ)\nabbrev Code37161 := List (List ℕ)\n\ndef read37161 (w : Code37161) : Facets37161 :=\n  (w.map List.toFinset).toFinset\n\ndef move37161 (d : ℕ) (K L : Facets37161) : Prop :=\n  ∃ (A B : Finset ℕ) (C : Facets37161),\n    A.Nonempty ∧ B.Nonempty ∧ Disjoint A B ∧ A.card + B.card = d + 2 ∧\n    (∀ t ∈ C, ¬ A ⊆ t ∧ ¬ B ⊆ t) ∧\n    K = C ∪ B.image (fun b => (A ∪ B).erase b) ∧\n    L = C ∪ A.image (fun a => (A ∪ B).erase a)\n\ndef sphere37161 (d : ℕ) (K : Facets37161) : Prop :=\n  ∃ s : Finset ℕ, s.card = d + 2 ∧\n    Relation.ReflTransGen (move37161 d) K (s.image fun v => s.erase v)\n\ndef closed37161 (d : ℕ) (K : Facets37161) : Prop :=\n  K.Nonempty ∧ (∀ t ∈ K, t.card = d + 1) ∧\n    ∀ v ∈ K.biUnion id, sphere37161 (d - 1)\n      ((K.filter fun t => v ∈ t).image fun t => t.erase v)\n\ndef recognize37161 (d : ℕ) (Q : Facets37161 → Prop) : Prop :=\n  ∃ p : Code37161 → Prop, ComputablePred p ∧\n    ∀ w, closed37161 d (read37161 w) → (p w ↔ Q (read37161 w))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 5 ≤ d → ¬ recognize37161 d (sphere37161 d)",
+    "state": "preparing",
+    "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8"
+  },
+  "target_id": "proposition"
+}

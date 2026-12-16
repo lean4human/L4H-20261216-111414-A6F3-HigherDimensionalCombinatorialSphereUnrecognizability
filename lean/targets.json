@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8",
-      "source": {
-        "revision": "3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
-        "path": "README.md",
-        "sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
-        "authors": [
-          "Novikov",
-          "Stefan Friedl",
-          "Tobias Hirsch",
-          "Marc Kegel"
-        ],
-        "locator": "Open Problem Garden, node 37161, Discussion, spheres in dimensions at least five",
-        "prior_credit": "The Garden attributes the result to Novikov. Friedl, Hirsch and Kegel prove a stronger statement in Theorem 1.6."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed $n\\ge 5$, there is no algorithm deciding whether a triangulated closed combinatorial $n$-manifold is PL homeomorphic to $S^n$.",
@@ -38,7 +23,46 @@
           "title": "五维及以上组合球面识别的不可判定性",
           "value": "每个至少为五的维数都分别有不可判定性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Dimension five is included. No test for recognizing promised inputs in arbitrarily high dimension is assumed.",
+        "correspondence": {
+          "conclusion": "For each such dimension no total computable predicate agrees with the standard sphere test on every promised input.",
+          "correspondence": "Choose PL equivalence and the standard sphere as the fixed comparison manifold in Theorem 1.6. Pachner equivalence detects precisely that comparison on these inputs.",
+          "definitions": "A code is a list of lists of natural numbers naming facets. Order and repetitions disappear on decoding. Each facet has d+1 distinct vertices. For a vertex, remove it from each incident facet to get the link. Closedness requires a nonempty pure complex and sphere links at all vertices. A move exchanges the facets containing A for those containing B. Every other facet contains neither A nor B as a subset, so the link of A is exactly the boundary of B and B is absent. Swapping A and B reverses the move. Each simplicial relabeling extends on its finite support to a permutation of the naturals. Transport all later moves by the inverse permutation to absorb relabelings into the freely labeled endpoint.",
+          "hypotheses": "Input finite facet lists under the closed combinatorial manifold promise, with dimension fixed before the algorithm is considered.",
+          "reviewer": "site-review-2UI0oSFEZup9CSRG3sxTmg0FuMTi_bYS_JPksbGY63U",
+          "scope": "The source sentence has a redundant final verb. Its initial negative clause and the cited theorem agree on undecidability. The reduction already applies to connected orientable closed inputs, so allowing additional inputs preserves the obstruction.",
+          "source_statement": "For each fixed $n\\ge 5$, there is no algorithm deciding whether a triangulated closed combinatorial $n$-manifold is PL homeomorphic to $S^n$."
+        },
+        "dependencies": "Mathlib computable predicates on nested lists, finite sets of facets and reflexive transitive closure.",
+        "domains": "Input finite facet lists under the closed combinatorial manifold promise, with dimension fixed before the algorithm is considered.",
+        "evidence": {
+          "audit_sha256": "b149ca3fc6a1521d9875e7987d20b90ae683a7882f23f5a115a896ffc1c56c1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53da83886699846e0e1531016e4a138e11bfce3a33a5609f1e94dc86dbbf4936"
+        },
+        "nonvacuity": "In every dimension the boundary of a simplex supplies a promised input.",
+        "preparer": "site-publication-3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+        "reviewer": "site-review-2UI0oSFEZup9CSRG3sxTmg0FuMTi_bYS_JPksbGY63U",
+        "source_sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c",
+        "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8"
+      },
+      "source": {
+        "authors": [
+          "Novikov",
+          "Stefan Friedl",
+          "Tobias Hirsch",
+          "Marc Kegel"
+        ],
+        "locator": "Open Problem Garden, node 37161, Discussion, spheres in dimensions at least five",
+        "path": "README.md",
+        "prior_credit": "The Garden attributes the result to Novikov. Friedl, Hirsch and Kegel prove a stronger statement in Theorem 1.6.",
+        "revision": "3688a2a93e5010ec1bb3cedcf2b77deb4fa2f673",
+        "sha256": "c744727b6a34a5483e07ac4979c280f588ee824fda6f1ba315148d0a61806d5c"
+      },
+      "state": "ready",
+      "target_digest": "e0ae4ccd25ded0b9661c07528483d530064d98e9c70f3b874c5f86b179b2ecd8"
     }
   }
 }
